@@ -1,0 +1,46 @@
+KIRAN FASHIONS — SUPABASE + GITHUB PAGES SETUP
+
+This guide connects the website files in this folder to Supabase and publishes them with GitHub Pages.
+
+PART 1 — FINISH SUPABASE
+
+1. Open the Supabase project named “Kiran Fashions Suraram”.
+2. In the left menu, open SQL Editor and choose New query.
+3. In File Explorer, open this project folder, then open supabase/setup.sql.
+4. Copy all text from setup.sql into the Supabase SQL Editor.
+5. Click Run. Wait for the success message. This creates the shared review table, portfolio table, public image bucket, and access rules.
+6. In the Supabase left menu, open Authentication, then Users.
+7. Choose Add user (or Invite user) and use the owner email already configured in the site: madearun20@gmail.com.
+8. Set a password for this account in Supabase. Do not put that password in any website file. If Supabase sends an invite, open the invitation email and finish account activation.
+
+PART 2 — CONFIRM SITE CONFIGURATION
+
+The project already has supabase-config.js with the Supabase project URL, publishable key, owner email, and storage bucket name. Publishable keys are meant to be visible in website code. Do not add a secret key or service_role key.
+
+PART 3 — PUBLISH WITH GITHUB PAGES
+
+1. In File Explorer, open the website folder: D:\Kiran Fashion.
+2. In Chrome, open the GitHub repository you want to use. If you do not have one yet, create a new repository named kiran-fashions (Public is simplest for GitHub Pages).
+3. Upload the contents of D:\Kiran Fashion to the repository root. Upload the files and folders themselves, including index.html, style.css, script.js, admin.html, admin.css, portfolio.css, supabase-config.js, supabase, assets, and fonts if present. Do not upload a nested extra copy of the project folder.
+4. Commit the uploaded files to the main branch.
+5. In the repository, open Settings, then Pages.
+6. Under Build and deployment, set Source to Deploy from a branch.
+7. Choose branch main and folder /(root), then click Save.
+8. Wait for GitHub Pages to show the published site address. Open that address and confirm the home page loads.
+9. Open the published site address followed by /admin.html. Sign in with madearun20@gmail.com and the password created in Supabase.
+10. Add one test portfolio photo. Confirm it appears on the public site. Then submit a customer review and confirm the top rating changes.
+
+IF SOMETHING FAILS
+
+- SQL editor reports an error: confirm the whole setup.sql file was pasted and run together. Copy the error message for troubleshooting.
+- Owner sign-in fails: confirm the owner email exists under Supabase Authentication > Users and the account has completed any email invitation step.
+- Public reviews or portfolio stay empty: first run supabase/setup.sql successfully. Then reload the page.
+- The site URL shows 404: make sure index.html is at the repository root and GitHub Pages uses main / (root).
+- Browser page opened as a local file: use the GitHub Pages web address for the live site. Supabase calls may not work when opening the HTML as file://.
+
+LOCAL PROJECT FILES
+
+Supabase setup SQL: supabase/setup.sql
+Site configuration: supabase-config.js
+Owner workroom: admin.html
+Public website: index.html
