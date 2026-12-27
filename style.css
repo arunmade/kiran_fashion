@@ -85,11 +85,11 @@ body{position:relative}
 .hero-image img,.portfolio-figure img,.admin-work img{cursor:zoom-in}.hero-image img:focus-visible,.portfolio-figure img:focus-visible,.gallery-figure img:focus-visible,.admin-work img:focus-visible{outline:2px solid var(--terracotta);outline-offset:3px}
 .photo-open{display:block}.portfolio-figure .photo-open,.gallery-figure .photo-open{width:100%;height:100%}.admin-work .photo-open{flex:0 0 58px;width:58px;height:58px}.admin-work .photo-open img{width:100%;height:100%}.photo-open:focus-visible{outline:2px solid var(--terracotta);outline-offset:3px}
 .wordmark span{font-size:.92em;font-style:italic;display:inline-block;transform:rotate(-13deg);transform-origin:50% 58%;letter-spacing:0;margin-inline:.02em}
-/* Hand-drawn measuring line inspired by the supplied layout sketch. */
+/* A soft measuring tape follows the open space beneath the hero. */
 .opening{position:relative;isolation:isolate}
 .opening>*:not(.measurement-curve){position:relative;z-index:1}
-.measurement-curve{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0;color:#806b61}
-.curve-base{fill:none;stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round;opacity:.42}
-.curve-ticks{fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-dasharray:.5 16;opacity:.48}
-.curve-measure-marks{fill:none;stroke:currentColor;stroke-width:1.1;stroke-linecap:round;opacity:.48}
-@media(max-width:700px){.opening-curve{opacity:.72}.opening-curve .curve-base{stroke-width:1.25}.opening-curve .curve-ticks{stroke-width:3.6;stroke-dasharray:.5 12}.opening-curve .curve-measure-marks{stroke-width:1.1}}
+.measurement-curve{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0;color:#987b6c}
+.curve-base{fill:none;stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round;opacity:.48}
+.curve-ticks line{stroke:currentColor;stroke-width:1.05;stroke-linecap:round;opacity:.52}
+.curve-ticks line.major{stroke-width:1.4;opacity:.66}
+@media(max-width:760px){.measurement-curve{display:none}}

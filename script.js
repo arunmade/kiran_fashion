@@ -57,6 +57,33 @@ async function loadReviews() {
   }
 }
 
+function drawMeasuringTicks() {
+  const path = document.querySelector(".curve-base");
+  const ticks = document.querySelector(".curve-ticks");
+  if (!path || !ticks) return;
+  const length = path.getTotalLength();
+  const ns = "http://www.w3.org/2000/svg";
+  for (let distance = 0, index = 0; distance <= length; distance += 15, index += 1) {
+    const point = path.getPointAtLength(distance);
+    const before = path.getPointAtLength(Math.max(0, distance - 1));
+    const after = path.getPointAtLength(Math.min(length, distance + 1));
+    const dx = after.x - before.x;
+    const dy = after.y - before.y;
+    const magnitude = Math.hypot(dx, dy) || 1;
+    const half = index % 5 === 0 ? 7 : 3.5;
+    const nx = -dy / magnitude;
+    const ny = dx / magnitude;
+    const line = document.createElementNS(ns, "line");
+    line.setAttribute("x1", String(point.x - nx * half));
+    line.setAttribute("y1", String(point.y - ny * half));
+    line.setAttribute("x2", String(point.x + nx * half));
+    line.setAttribute("y2", String(point.y + ny * half));
+    if (index % 5 === 0) line.classList.add("major");
+    ticks.append(line);
+  }
+}
+
+drawMeasuringTicks();
 document.querySelector("#rating-form")?.addEventListener("submit", async (event) => {
   event.preventDefault();
   const form = event.currentTarget;
