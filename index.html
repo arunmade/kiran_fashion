@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#ffe4d6">
   <meta name="description" content="Kiran Fashions — bespoke ladies tailoring, blouse stitching, dresses and maggam work.">
   <title>Kiran Fashion | An Exclusive Ladies Tailor</title>
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=9">
   <link rel="stylesheet" href="portfolio.css?v=4">
   <script src="supabase-config.js?v=2" defer></script>
-  <script src="script.js?v=5" defer></script>
+  <script src="script.js?v=4" defer></script>
 </head>
 <body>
   <div class="background-bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="small-dot"></i><i class="small-dot"></i><i class="small-dot"></i><i class="small-dot"></i><i class="small-dot"></i><i class="small-dot"></i><i class="small-dot"></i></div>
@@ -26,11 +26,6 @@
 
   <main>
     <section class="opening page-width" aria-labelledby="intro-title">
-      <svg class="measurement-curve opening-curve" viewBox="0 0 1200 670" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-        <path class="curve-base" d="M -24 505 C 64 550 142 610 250 638 C 386 674 520 666 650 662 C 794 658 922 650 1008 616 C 1080 588 1152 577 1224 586" />
-        <g class="curve-ticks" aria-hidden="true"></g>
-        <path class="curve-measure-marks" d="" />
-      </svg>
       <div class="intro-copy" data-reveal>
         <p class="eyebrow">Made with care · Made for you</p>
         <h1 id="intro-title">A thoughtful fit.<br><em>A lasting impression.</em></h1>
@@ -93,12 +88,39 @@
     </section>
   </main>
 
-  <footer class="footer" id="visit"><div class="footer-inner page-width">
-    <div><p class="eyebrow">The workroom</p><p class="owner">Owner <strong>M. Gopi</strong></p></div>
-    <a class="button address-button" href="https://maps.app.goo.gl/RdTGUf4tBEa2XRQj6" target="_blank" rel="noopener noreferrer">Address <span aria-hidden="true">↗</span></a>
-    <a class="button whatsapp-button footer-whatsapp" href="https://wa.me/919908804120?text=Hello%20Kiran%20Fashions%2C%20I%27d%20like%20to%20enquire%20about%20your%20tailoring%20services.%20Could%20you%20please%20share%20more%20details%3F" target="_blank" rel="noopener noreferrer">WhatsApp <span aria-hidden="true">↗</span></a>
-    <a class="contact" href="tel:9908804120"><span>Call us</span>9908804120</a>
-  </div><div class="footer-bottom page-width"><span>© <span id="year"></span> Kiran Fashions</span><a href="admin.html">Owner sign in</a></div></footer>
+  <footer class="footer" id="visit">
+    <section class="footer-invitation" aria-labelledby="footer-invitation-title">
+      <div class="footer-invitation-inner page-width">
+        <div class="footer-invitation-copy">
+          <p class="eyebrow">YOUR NEXT PIECE STARTS HERE</p>
+          <h2 id="footer-invitation-title">Let’s make something <em>beautiful.</em></h2>
+          <p>Personal tailoring, finished with care from the first conversation to the final stitch.</p>
+        </div>
+        <a class="footer-message" href="https://wa.me/919908804120?text=Hello%20Kiran%20Fashions%2C%20I%27d%20like%20to%20enquire%20about%20your%20tailoring%20services.%20Could%20you%20please%20share%20more%20details%3F" target="_blank" rel="noopener noreferrer">
+          <span class="footer-message-icon" aria-hidden="true">↗</span>
+          <span>Talk to our workroom<small>Message us on WhatsApp</small></span>
+        </a>
+      </div>
+    </section>
+    <div class="footer-main page-width">
+      <div class="footer-signature">
+        <a class="footer-wordmark" href="#top">KIRAN <span>f</span>ASHION</a>
+        <p>AN EXCLUSIVE LADIES TAILOR</p>
+        <span class="footer-owner">Made with care by <strong>M. Gopi</strong> and the workroom team.</span>
+      </div>
+      <div class="footer-detail">
+        <span class="footer-label">COME BY</span>
+        <a class="footer-detail-link" href="https://maps.app.goo.gl/RdTGUf4tBEa2XRQj6" target="_blank" rel="noopener noreferrer">Find us on the map <span aria-hidden="true">↗</span></a>
+        <p>Visit us for a fitting or a friendly conversation.</p>
+      </div>
+      <div class="footer-detail footer-call">
+        <span class="footer-label">SPEAK WITH US</span>
+        <a class="footer-phone" href="tel:+919908804120">+91 99088 04120</a>
+        <a class="footer-detail-link" href="https://wa.me/919908804120?text=Hello%20Kiran%20Fashions%2C%20I%27d%20like%20to%20enquire%20about%20your%20tailoring%20services.%20Could%20you%20please%20share%20more%20details%3F" target="_blank" rel="noopener noreferrer">WhatsApp <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div class="footer-bottom page-width"><span>© <span id="year"></span> Kiran Fashions · Made for you.</span><a href="admin.html">Owner sign in</a></div>
+  </footer>
   <dialog class="photo-viewer" id="photo-viewer" aria-label="Photo viewer">
     <div class="photo-viewer-toolbar"><button id="photo-viewer-zoom" type="button" aria-pressed="false">Zoom in</button><button id="photo-viewer-close" type="button" aria-label="Close photo">Close ×</button></div>
     <div class="photo-viewer-stage"><img id="photo-viewer-image" alt=""></div>
