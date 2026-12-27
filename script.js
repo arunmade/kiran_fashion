@@ -151,11 +151,13 @@ async function showAdmin(session) {
 document.querySelector("#admin-login")?.addEventListener("submit", async (event) => {
   event.preventDefault();
   const status = document.querySelector("#admin-status");
+  const email = document.querySelector("#admin-email").value.trim();
   const password = document.querySelector("#admin-password").value;
   status.textContent = "Signing in…";
   try {
-    const session = await supabase("/auth/v1/token?grant_type=password", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: config.ownerEmail, password }) });
-    if (session.user.email.toLowerCase() !== config.ownerEmail.toLowerCase()) throw new Error("This sign-in is not the configured owner account.");
+    const session = await supabase("/auth/v1/token?grant_type=password", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, password }) });
+    const isOwner = await supabase("/rest/v1/rpc/is_site_admin", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" }, session.access_token);
+    if (isOwner !== true) throw new Error("This account is not on the site owner allowlist.");
     saveOwnerSession(session); await showAdmin(session);
   } catch (error) { status.textContent = `Sign-in failed: ${error.message}`; }
 });
@@ -204,7 +206,10 @@ if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-mot
 
 const existingSession = ownerSession();
 if (existingSession?.access_token && document.querySelector("#admin-panel")) {
-  supabase("/auth/v1/user", {}, existingSession.access_token)
-    .then((user) => user.email.toLowerCase() === config.ownerEmail.toLowerCase() ? showAdmin({ ...existingSession, user }) : Promise.reject(new Error("Owner account check failed.")))
+  Promise.all([
+    supabase("/auth/v1/user", {}, existingSession.access_token),
+    supabase("/rest/v1/rpc/is_site_admin", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" }, existingSession.access_token)
+  ])
+    .then(([user, isOwner]) => isOwner === true ? showAdmin({ ...existingSession, user }) : Promise.reject(new Error("Owner account check failed.")))
     .catch(() => { sessionStorage.removeItem("kiran-owner-session"); });
 }
