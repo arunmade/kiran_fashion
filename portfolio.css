@@ -24,3 +24,25 @@
 .portfolio-figure figcaption{position:absolute;inset:auto 0 0;background:linear-gradient(transparent,rgba(49,35,30,.8));padding:32px 14px 12px;color:white;font-size:.76rem}
 @media(max-width:760px){.studio{grid-template-columns:1fr;gap:30px}.portfolio-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}.hero-image img{aspect-ratio:auto}}
 @media(max-width:430px){.portfolio-grid{gap:24px 12px}.portfolio-category{font-size:1.2rem}.portfolio-placeholder{padding:12px;font-size:1.25rem}.portfolio-placeholder small{font-size:.61rem}}
+.portfolio-gallery-link{text-align:right;margin-top:12px}
+.gallery-page{padding-block:clamp(54px,8vw,100px) clamp(72px,9vw,120px)}
+.gallery-intro{max-width:690px;margin-bottom:clamp(42px,6vw,72px)}
+.gallery-intro h1{font:400 clamp(2.8rem,5.5vw,5rem)/1.08 var(--display);color:var(--umber);margin:0 0 16px}
+.gallery-intro h1 em{color:var(--terracotta);font-weight:400}
+.gallery-intro>p:last-child{max-width:500px;color:#66554d}
+.gallery-category{display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px 24px;margin-top:42px;padding-top:18px;border-top:1px solid var(--line)}
+.gallery-category h2{margin:0;color:var(--umber);font:400 clamp(1.75rem,3vw,2.5rem)/1.2 var(--display)}
+.gallery-controls{display:flex;gap:8px}
+.gallery-controls button{width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--umber);font:inherit;font-size:1.2rem;cursor:pointer;transition:opacity .2s}
+.gallery-controls button:hover{opacity:.6}
+.gallery-row{grid-column:1/-1;min-width:0}
+.gallery-track{display:flex;gap:16px;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;scrollbar-color:var(--terracotta) #f0e4de;scrollbar-width:thin;padding:2px 0 14px}
+.gallery-figure{position:relative;flex:0 0 clamp(220px,28vw,330px);aspect-ratio:4/5;overflow:hidden;margin:0;scroll-snap-align:start;background:#f7eee9}
+.gallery-figure img{width:100%;height:100%;object-fit:cover;cursor:zoom-in;transition:opacity .22s}
+.gallery-figure img:hover{opacity:.9}
+.gallery-figure figcaption{position:absolute;inset:auto 0 0;background:linear-gradient(transparent,rgba(49,35,30,.76));padding:38px 15px 12px;color:white;font-size:.78rem}
+.gallery-empty{margin:0;padding:30px 8px;color:#806e65;font-size:.85rem}
+.gallery-status{color:var(--umber);font-size:.8rem}
+.gallery-footer{padding:18px 0}
+@media(max-width:760px){.gallery-page{padding-block:44px 72px}.gallery-category{margin-top:32px}.gallery-figure{flex-basis:clamp(235px,72vw,340px)}}
+@media(max-width:480px){.gallery-category{gap:12px}.gallery-controls button{width:38px;height:38px}.gallery-figure{flex-basis:78vw}}

@@ -88,9 +88,9 @@ function renderPortfolio(works) {
     const title = document.createElement("h3"); title.className = "portfolio-category"; title.textContent = category;
     const photos = document.createElement("div"); photos.className = "portfolio-photos";
     const items = works.filter((item) => item.category === category);
-    if (items.length) items.forEach((item) => {
+    if (items.length) items.slice(0, 1).forEach((item) => {
       const figure = document.createElement("figure"); figure.className = "portfolio-figure";
-      const image = document.createElement("img"); image.src = publicImageUrl(item.image_path); image.alt = item.title; image.loading = "lazy";
+      const image = document.createElement("img"); image.src = publicImageUrl(item.image_path); image.alt = item.title; image.loading = "lazy"; image.dataset.zoomable = "true"; image.setAttribute("role", "button"); image.tabIndex = 0; image.setAttribute("aria-label", `Open and zoom ${item.title}`);
       const caption = document.createElement("figcaption"); caption.textContent = item.title;
       figure.append(image, caption); photos.append(figure);
     });
@@ -112,6 +112,42 @@ async function loadPortfolio() {
   } catch (error) { console.error("Portfolio could not load from Supabase.", error); }
 }
 
+async function loadGalleryPage() {
+  const container = document.querySelector("#full-gallery");
+  if (!container) return;
+  try {
+    const works = await supabase("/rest/v1/portfolio_works?select=id,title,category,image_path,created_at&is_published=eq.true&order=created_at.desc");
+    container.replaceChildren();
+    categories.forEach((category) => {
+      const section = document.createElement("section"); section.className = "gallery-category";
+      const heading = document.createElement("h2"); heading.textContent = category;
+      const controls = document.createElement("div"); controls.className = "gallery-controls";
+      const previous = document.createElement("button"); previous.type = "button"; previous.textContent = "←"; previous.setAttribute("aria-label", `Scroll ${category} photos left`);
+      const next = document.createElement("button"); next.type = "button"; next.textContent = "→"; next.setAttribute("aria-label", `Scroll ${category} photos right`);
+      controls.append(previous, next);
+      const row = document.createElement("div"); row.className = "gallery-row";
+      const track = document.createElement("div"); track.className = "gallery-track"; track.setAttribute("tabindex", "0"); track.setAttribute("aria-label", `${category} photo gallery`);
+      const items = works.filter((item) => item.category === category);
+      if (items.length) items.forEach((item) => {
+        const figure = document.createElement("figure"); figure.className = "gallery-figure";
+        const image = document.createElement("img"); image.src = publicImageUrl(item.image_path); image.alt = item.title; image.loading = "lazy"; image.dataset.zoomable = "true"; image.setAttribute("role", "button"); image.tabIndex = 0; image.setAttribute("aria-label", `Open and zoom ${item.title}`);
+        const caption = document.createElement("figcaption"); caption.textContent = item.title;
+        figure.append(image, caption); track.append(figure);
+      });
+      else {
+        const empty = document.createElement("p"); empty.className = "gallery-empty"; empty.textContent = "New work will be added here soon."; track.append(empty);
+      }
+      previous.addEventListener("click", () => track.scrollBy({ left: -track.clientWidth * 0.8, behavior: "smooth" }));
+      next.addEventListener("click", () => track.scrollBy({ left: track.clientWidth * 0.8, behavior: "smooth" }));
+      row.append(track); section.append(heading, controls, row); container.append(section);
+    });
+  } catch (error) {
+    const status = document.querySelector("#gallery-status");
+    if (status) status.textContent = "The gallery could not load. Please try again later.";
+    console.error(error);
+  }
+}
+
 function ownerSession() {
   try { return JSON.parse(sessionStorage.getItem("kiran-owner-session") || "null"); } catch { return null; }
 }
@@ -125,7 +161,7 @@ async function renderAdminGallery() {
   list.replaceChildren();
   works.forEach((item) => {
     const row = document.createElement("div"); row.className = "admin-work";
-    const image = document.createElement("img"); image.src = publicImageUrl(item.image_path); image.alt = item.title;
+    const image = document.createElement("img"); image.src = publicImageUrl(item.image_path); image.alt = item.title; image.dataset.zoomable = "true"; image.setAttribute("role", "button"); image.tabIndex = 0; image.setAttribute("aria-label", `Open and zoom ${item.title}`);
     const text = document.createElement("span"); text.textContent = `${item.title} · ${item.category}`;
     const remove = document.createElement("button"); remove.type = "button"; remove.textContent = "Remove";
     remove.addEventListener("click", async () => {
@@ -196,6 +232,7 @@ document.querySelector("#work-form")?.addEventListener("submit", async (event) =
 
 loadReviews();
 loadPortfolio();
+loadGalleryPage();
 document.querySelector("#year")?.replaceChildren(String(new Date().getFullYear()));
 if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
@@ -203,6 +240,33 @@ if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-mot
   }), { threshold: 0.12 });
   document.querySelectorAll("[data-reveal]").forEach((element) => observer.observe(element));
 } else document.querySelectorAll("[data-reveal]").forEach((element) => element.classList.add("is-visible"));
+
+const photoViewer = document.querySelector("#photo-viewer");
+const photoViewerImage = document.querySelector("#photo-viewer-image");
+const photoViewerZoom = document.querySelector("#photo-viewer-zoom");
+document.addEventListener("click", (event) => {
+  const image = event.target.closest?.("img[data-zoomable]");
+  if (!image || !photoViewer || !photoViewerImage) return;
+  photoViewerImage.src = image.currentSrc || image.src;
+  photoViewerImage.alt = image.alt || "Tailoring work photo";
+  photoViewerImage.classList.remove("is-zoomed");
+  photoViewerZoom?.setAttribute("aria-pressed", "false");
+  if (photoViewerZoom) photoViewerZoom.textContent = "Zoom in";
+  photoViewer.showModal();
+});
+document.addEventListener("keydown", (event) => {
+  if ((event.key === "Enter" || event.key === " ") && event.target.matches?.("img[data-zoomable]")) {
+    event.preventDefault(); event.target.click();
+  }
+});
+document.querySelector("#photo-viewer-close")?.addEventListener("click", () => photoViewer?.close());
+photoViewerZoom?.addEventListener("click", () => {
+  const zoomed = photoViewerImage.classList.toggle("is-zoomed");
+  photoViewerZoom.setAttribute("aria-pressed", String(zoomed));
+  photoViewerZoom.textContent = zoomed ? "Zoom out" : "Zoom in";
+});
+photoViewer?.addEventListener("click", (event) => { if (event.target === photoViewer) photoViewer.close(); });
+photoViewer?.addEventListener("close", () => { photoViewerImage?.classList.remove("is-zoomed"); });
 
 const existingSession = ownerSession();
 if (existingSession?.access_token && document.querySelector("#admin-panel")) {
