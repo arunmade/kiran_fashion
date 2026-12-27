@@ -90,9 +90,10 @@ function renderPortfolio(works) {
     const items = works.filter((item) => item.category === category);
     if (items.length) items.slice(0, 1).forEach((item) => {
       const figure = document.createElement("figure"); figure.className = "portfolio-figure";
-      const image = document.createElement("img"); image.src = publicImageUrl(item.image_path); image.alt = item.title; image.loading = "lazy"; image.dataset.zoomable = "true"; image.setAttribute("role", "button"); image.tabIndex = 0; image.setAttribute("aria-label", `Open and zoom ${item.title}`);
+      const image = document.createElement("img"); image.src = publicImageUrl(item.image_path); image.alt = item.title; image.loading = "lazy"; image.dataset.zoomable = "true";
+      const open = document.createElement("a"); open.className = "photo-open"; open.href = image.src; open.target = "_blank"; open.rel = "noopener noreferrer"; open.setAttribute("aria-label", `Open and zoom ${item.title}`); open.append(image);
       const caption = document.createElement("figcaption"); caption.textContent = item.title;
-      figure.append(image, caption); photos.append(figure);
+      figure.append(open, caption); photos.append(figure);
     });
     else {
       const placeholder = document.createElement("div"); placeholder.className = "portfolio-placeholder";
@@ -130,9 +131,10 @@ async function loadGalleryPage() {
       const items = works.filter((item) => item.category === category);
       if (items.length) items.forEach((item) => {
         const figure = document.createElement("figure"); figure.className = "gallery-figure";
-        const image = document.createElement("img"); image.src = publicImageUrl(item.image_path); image.alt = item.title; image.loading = "lazy"; image.dataset.zoomable = "true"; image.setAttribute("role", "button"); image.tabIndex = 0; image.setAttribute("aria-label", `Open and zoom ${item.title}`);
+        const image = document.createElement("img"); image.src = publicImageUrl(item.image_path); image.alt = item.title; image.loading = "lazy"; image.dataset.zoomable = "true";
+        const open = document.createElement("a"); open.className = "photo-open"; open.href = image.src; open.target = "_blank"; open.rel = "noopener noreferrer"; open.setAttribute("aria-label", `Open and zoom ${item.title}`); open.append(image);
         const caption = document.createElement("figcaption"); caption.textContent = item.title;
-        figure.append(image, caption); track.append(figure);
+        figure.append(open, caption); track.append(figure);
       });
       else {
         const empty = document.createElement("p"); empty.className = "gallery-empty"; empty.textContent = "New work will be added here soon."; track.append(empty);
@@ -161,7 +163,8 @@ async function renderAdminGallery() {
   list.replaceChildren();
   works.forEach((item) => {
     const row = document.createElement("div"); row.className = "admin-work";
-    const image = document.createElement("img"); image.src = publicImageUrl(item.image_path); image.alt = item.title; image.dataset.zoomable = "true"; image.setAttribute("role", "button"); image.tabIndex = 0; image.setAttribute("aria-label", `Open and zoom ${item.title}`);
+    const image = document.createElement("img"); image.src = publicImageUrl(item.image_path); image.alt = item.title; image.dataset.zoomable = "true";
+    const open = document.createElement("a"); open.className = "photo-open"; open.href = image.src; open.target = "_blank"; open.rel = "noopener noreferrer"; open.setAttribute("aria-label", `Open and zoom ${item.title}`); open.append(image);
     const text = document.createElement("span"); text.textContent = `${item.title} · ${item.category}`;
     const remove = document.createElement("button"); remove.type = "button"; remove.textContent = "Remove";
     remove.addEventListener("click", async () => {
@@ -172,7 +175,7 @@ async function renderAdminGallery() {
         await renderAdminGallery(); await loadPortfolio();
       } catch (error) { document.querySelector("#admin-status").textContent = `Could not remove this work: ${error.message}`; remove.disabled = false; }
     });
-    row.append(image, text, remove); list.append(row);
+    row.append(open, text, remove); list.append(row);
   });
 }
 
@@ -247,6 +250,7 @@ const photoViewerZoom = document.querySelector("#photo-viewer-zoom");
 document.addEventListener("click", (event) => {
   const image = event.target.closest?.("img[data-zoomable]");
   if (!image || !photoViewer || !photoViewerImage) return;
+  event.preventDefault();
   photoViewerImage.src = image.currentSrc || image.src;
   photoViewerImage.alt = image.alt || "Tailoring work photo";
   photoViewerImage.classList.remove("is-zoomed");
