@@ -3,6 +3,5 @@
 window.KIRAN_SUPABASE = {
   url: "https://tkoerlvvivghvzdspouo.supabase.co",
   key: "sb_publishable_wbQRl-Gfo6jYXYfX6KwURQ_HHlidJyH",
-  ownerEmail: "madearun20@gmail.com",
   bucket: "kiran-fashions-works"
 };
