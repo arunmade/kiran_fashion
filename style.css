@@ -67,3 +67,6 @@ body{position:relative}
   .rating-summary-cta{flex-basis:100%}
   .portfolio-grid{grid-template-columns:1fr}
 }
+.whatsapp-button{background:#e9eee7;border-color:#c9d6c4;color:var(--umber)}.intro-copy .whatsapp-button{margin-top:22px}.footer-whatsapp{min-width:180px}
+@media(max-width:760px){.footer-whatsapp{order:4;width:100%;min-height:48px}}
+@media(max-width:480px){.intro-copy .whatsapp-button{width:100%;max-width:290px;min-height:48px}.footer-whatsapp{grid-column:1/-1}}
