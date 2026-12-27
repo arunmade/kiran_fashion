@@ -102,7 +102,7 @@ body{position:relative}
 .footer-message small{display:block;margin-top:2px;color:#e7d2c8;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase}
 .footer-main{display:grid;grid-template-columns:1.25fr 1fr .9fr;gap:clamp(28px,6vw,84px);padding-block:54px 42px}
 .footer-signature{display:flex;flex-direction:column;align-items:flex-start}
-.footer-wordmark{font:400 clamp(2rem,3.7vw,3.2rem)/1.05 var(--display);letter-spacing:.015em;text-decoration:none;color:var(--paper)}
+.footer-wordmark{font:400 clamp(1.65rem,3.2vw,2.5rem)/1.05 var(--display);letter-spacing:-.015em;text-decoration:none;color:var(--paper);white-space:nowrap}
 .footer-wordmark span{display:inline-block;font-size:.92em;font-style:italic;transform:rotate(-12deg);margin-inline:.01em}
 .footer-signature>p{margin:8px 0 20px;color:var(--blush);font-size:.62rem;letter-spacing:.18em}
 .footer-owner{max-width:280px;color:#e7d2c8;font-size:.78rem}
